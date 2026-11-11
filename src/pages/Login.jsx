@@ -1,5 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import {
+    Mail,
+    Lock,
+    Eye,
+    EyeOff,
+    ArrowRight,
+    ShieldCheck,
+    Utensils
+} from "lucide-react";
 
 import { loginUser } from "../services/authService";
 import { useAuth } from "../context/AuthContext";
@@ -12,9 +21,9 @@ function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
-
 
     const handleSubmit = async (e) => {
 
@@ -25,24 +34,16 @@ function Login() {
 
         try {
 
-            const response = await loginUser(
-                email,
-                password
-            );
-
-            console.log("Login response:", response);
+            const response = await loginUser(email, password);
 
             if (response.role !== "ROLE_OWNER") {
-
                 setError(
                     "You are not authorized to access the Owner panel."
                 );
-
                 return;
             }
 
             login(response);
-
             navigate("/owner/dashboard");
 
         } catch (error) {
@@ -50,65 +51,77 @@ function Login() {
             console.error("Login error:", error);
 
             if (error.response) {
-
                 setError(
                     error.response.data?.message ||
                     "Invalid email or password"
                 );
-
             } else {
-
-                setError(
-                    "Unable to connect to the server."
-                );
+                setError("Unable to connect to the server.");
             }
 
         } finally {
-
             setLoading(false);
         }
     };
 
-
     return (
 
-        <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+        <div className="min-h-screen bg-[#f7f7f5] flex items-center justify-center px-5 py-10">
 
-            <div className="w-full max-w-md">
+            <div className="w-full max-w-[500px]">
 
-                {/* Header */}
+                {/* Card */}
 
-                <div className="text-center mb-8">
+                <div className="bg-white border border-gray-200 rounded-[28px] px-7 py-9 sm:px-10 sm:py-10 shadow-sm">
 
-                    <h1 className="text-3xl font-bold text-gray-900">
-                        Restaurant Management
-                    </h1>
+                    {/* Logo */}
 
-                    <p className="mt-2 text-gray-500">
-                        Owner Portal
-                    </p>
+                    <div className="flex justify-center mb-8">
 
-                </div>
+                        <div className="flex items-center gap-2">
+
+                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center shadow-sm">
+
+                                <Utensils
+                                    size={21}
+                                    className="text-white"
+                                />
+
+                            </div>
+
+                            <div>
+
+                                <h1 className="text-2xl font-black tracking-tight text-gray-900">
+                                    Feast<span className="text-orange-500">Hub</span>
+                                </h1>
+
+                            </div>
+
+                        </div>
+
+                    </div>
 
 
-                {/* Login Card */}
+                    {/* Heading */}
 
-                <div className="bg-white rounded-2xl shadow-lg p-8">
+                    <div className="text-center">
 
-                    <h2 className="text-2xl font-semibold text-gray-900">
-                        Welcome Back
-                    </h2>
+                        <h2 className="text-3xl font-bold text-gray-900">
+                            Welcome
+                        </h2>
 
-                    <p className="mt-1 text-sm text-gray-500">
-                        Sign in to manage your restaurant
-                    </p>
+                        <p className="mt-2 text-gray-500">
+                            Sign in to continue to your owner dashboard
+                        </p>
+
+                    </div>
 
 
                     {/* Error */}
 
                     {error && (
 
-                        <div className="mt-5 rounded-lg bg-red-50 border border-red-200 px-4 py-3">
+                        <div className="mt-6 rounded-xl bg-red-50 border border-red-200 px-4 py-3">
 
                             <p className="text-sm text-red-600">
                                 {error}
@@ -123,31 +136,36 @@ function Login() {
 
                     <form
                         onSubmit={handleSubmit}
-                        className="mt-6 space-y-5"
+                        className="mt-7 space-y-5"
                     >
 
                         {/* Email */}
 
                         <div>
 
-                            <label
-                                htmlFor="email"
-                                className="block text-sm font-medium text-gray-700 mb-2"
-                            >
-                                Email
+                            <label className="block text-sm font-medium text-gray-800 mb-2">
+                                Email address
                             </label>
 
-                            <input
-                                id="email"
-                                type="email"
-                                value={email}
-                                onChange={(e) =>
-                                    setEmail(e.target.value)
-                                }
-                                placeholder="Enter your email"
-                                required
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                            />
+                            <div className="relative">
+
+                                <Mail
+                                    size={19}
+                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                                />
+
+                                <input
+                                    type="email"
+                                    value={email}
+                                    onChange={(e) =>
+                                        setEmail(e.target.value)
+                                    }
+                                    placeholder="you@example.com"
+                                    required
+                                    className="w-full h-14 pl-12 pr-4 rounded-xl border border-gray-300 bg-white text-gray-900 outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10"
+                                />
+
+                            </div>
 
                         </div>
 
@@ -158,47 +176,79 @@ function Login() {
 
                             <div className="flex items-center justify-between mb-2">
 
-                                <label
-                                    htmlFor="password"
-                                    className="block text-sm font-medium text-gray-700"
-                                >
+                                <label className="text-sm font-medium text-gray-800">
                                     Password
                                 </label>
 
                                 <Link
                                     to="/forgot-password"
-                                    className="text-sm text-blue-600 hover:text-blue-700"
+                                    className="text-sm font-medium text-orange-500 hover:text-orange-600"
                                 >
                                     Forgot password?
                                 </Link>
 
                             </div>
 
-                            <input
-                                id="password"
-                                type="password"
-                                value={password}
-                                onChange={(e) =>
-                                    setPassword(e.target.value)
-                                }
-                                placeholder="Enter your password"
-                                required
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                            />
+                            <div className="relative">
+
+                                <Lock
+                                    size={19}
+                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                                />
+
+                                <input
+                                    type={
+                                        showPassword
+                                            ? "text"
+                                            : "password"
+                                    }
+                                    value={password}
+                                    onChange={(e) =>
+                                        setPassword(e.target.value)
+                                    }
+                                    placeholder="Enter your password"
+                                    required
+                                    className="w-full h-14 pl-12 pr-12 rounded-xl border border-gray-300 bg-white text-gray-900 outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10"
+                                />
+
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        setShowPassword(!showPassword)
+                                    }
+                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                                >
+
+                                    {showPassword
+                                        ? <EyeOff size={19} />
+                                        : <Eye size={19} />
+                                    }
+
+                                </button>
+
+                            </div>
 
                         </div>
 
 
-                        {/* Login Button */}
+                        {/* Sign In */}
 
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-medium rounded-lg transition"
+                            className="w-full h-14 mt-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 hover:from-orange-600 hover:to-amber-600 transition disabled:opacity-60"
                         >
+
                             {loading
                                 ? "Signing in..."
-                                : "Sign In"}
+                                : (
+                                    <>
+                                        Sign In
+                                        <ArrowRight size={19} />
+                                    </>
+                                )
+                            }
+
                         </button>
 
                     </form>
@@ -206,7 +256,7 @@ function Login() {
 
                     {/* Register */}
 
-                    <div className="mt-6 text-center">
+                    <div className="mt-7 text-center">
 
                         <p className="text-sm text-gray-500">
 
@@ -214,12 +264,25 @@ function Login() {
 
                             <Link
                                 to="/owner/register"
-                                className="font-medium text-blue-600 hover:text-blue-700"
+                                className="font-semibold text-orange-500 hover:text-orange-600"
                             >
                                 Create an account
                             </Link>
 
                         </p>
+
+                    </div>
+
+
+                    {/* Security */}
+
+                    <div className="mt-8 flex items-center justify-center gap-2 text-xs text-gray-400">
+
+                        <ShieldCheck size={16} />
+
+                        <span>
+                            Secure owner authentication
+                        </span>
 
                     </div>
 
