@@ -201,12 +201,7 @@ function Restaurants() {
                     <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
                         Your Restaurants
                     </h1>
-
-                    <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-                        Manage your restaurants, monitor approval status,
-                        and keep your business information up to date.
-                    </p>
-
+                    
                 </div>
 
                 <button
